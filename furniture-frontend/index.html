@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🪑 FurnitureAI - AI Recommendations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3d6f 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .app-header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .app-main {
+            flex: 1;
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .app-main h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: #2c5aa0;
+            font-weight: 700;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            justify-items: center;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 320px;
+            border: 1px solid #e8f1ff;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #6c757d;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #2c5aa0;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #28a745;
+            margin-bottom: 8px;
+        }
+
+        .brand {
+            color: #6c757d;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .category {
+            background: #e8f1ff;
+            color: #2c5aa0;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .loading, .error {
+            text-align: center;
+            padding: 80px 20px;
+            font-size: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+
+        .loading {
+            color: #2c5aa0;
+            background: linear-gradient(135deg, #f8f9fa, #e8f1ff);
+        }
+
+        .error {
+            color: #dc3545;
+            background: linear-gradient(135deg, #fff5f5, #ffe6e6);
+        }
+
+        .retry-btn {
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .retry-btn:hover {
+            background: #1e3d6f;
+        }
+
+        .app-footer {
+            background: #2c5aa0;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: auto;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .app-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .app-header p {
+                font-size: 1.1rem;
+            }
+            
+            .app-main h2 {
+                font-size: 1.8rem;
+            }
+            
+            .product-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <header class="app-header">
+            <h1>🪑 FurnitureAI</h1>
+            <p>AI-Powered Furniture Recommendations</p>
+        </header>
+
+        <main class="app-main">
+            <h2>Featured Products</h2>
+            <div id="products-container">
+                <div class="loading" id="loading">🔄 Loading Furniture AI Recommendations...</div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>Powered by AI Recommendation Engine</p>
+        </footer>
+    </div>
+
+    <script>
+        // Fetch products from Flask backend
+        async function fetchProducts() {
+    const loadingElement = document.getElementById('loading');
+    const productsContainer = document.getElementById('products-container');
+    
+    try {
+        const response = await fetch('http://localhost:5000/products?limit=6');
+
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        
+        if (data.success && data.products) {
+            displayProducts(data.products);
+        } else {
+            throw new Error('Failed to load products from response');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        productsContainer.innerHTML = `
+            <div class="error">
+                ❌ Failed to load products: ${error.message}
+                <br><br>
+                Make sure:<br>
+                • Backend is running on port 5000<br>
+                • CSV file exists in the backend directory
+                <button class="retry-btn" onclick="fetchProducts()">Retry</button>
+            </div>
+        `;
+    }
+}
+
+        // Display products in the grid
+        function displayProducts(products) {
+            const productsContainer = document.getElementById('products-container');
+            
+            const productsHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        ${product.image ? 
+                            `<img src="${product.image}" alt="${product.title}" onerror="this.style.display='none'; this.parentElement.innerHTML='No Image';">` : 
+                            'No Image'
+                        }
+                    </div>
+                    <h3>${product.title}</h3>
+                    <p class="price">${product.price}</p>
+                    <p class="brand">${product.brand}</p>
+                    <p class="category">${product.primary_category}</p>
+                </div>
+            `).join('');
+
+            productsContainer.innerHTML = `
+                <div class="products-grid">
+                    ${productsHTML}
+                </div>
+            `;
+        }
+
+        // Load products when page loads
+        document.addEventListener('DOMContentLoaded', fetchProducts);
+    </script>
+</body>
+</html>
